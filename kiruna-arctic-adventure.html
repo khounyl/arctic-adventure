@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arctic Adventure in Kiruna</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            overflow: hidden;
+        }
+        
+        .slideshow-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            animation: fadeIn 0.8s;
+        }
+        
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .slide-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4);
+        }
+        
+        .slide-background.placeholder {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .placeholder-text {
+            color: rgba(255,255,255,0.3);
+            font-size: 1.2em;
+            text-align: center;
+            padding: 20px;
+            filter: none;
+        }
+        
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+        
+        .slide-title {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            font-weight: 700;
+        }
+        
+        .slide-subtitle {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            color: #a8dadc;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+        }
+        
+        .slide-text {
+            font-size: 1.2em;
+            line-height: 1.8;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+            background: rgba(0,0,0,0.3);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .nav-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.4);
+            transform: scale(1.05);
+        }
+        
+        .slide-counter {
+            color: white;
+            font-size: 18px;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .title-slide {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+        }
+        
+        .title-slide .slide-title {
+            font-size: 4.5em;
+            background: linear-gradient(to right, #a8dadc, #457b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <div class="slideshow-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <div class="slide-background" style="background-image: url('arcticholiday.jpg');">
+            </div>
+            <div class="slide-content">
+                <h1 class="slide-title">Arctic Adventure</h1>
+                <h2 class="slide-subtitle">Our Journey to Kiruna, Swedish Lapland</h2>
+                <p class="slide-text">Experience the magic of the Arctic Circle with unforgettable winter activities, Northern Lights, and Swedish hospitality</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: SAS Flight -->
+        <div class="slide">
+            <div class="slide-background" style="background-image: url('SAS-airlines.jpg');">
+            </div>
+            <div class="slide-content">
+                <h1 class="slide-title">✈️ Flight with SAS Airlines</h1>
+                <h2 class="slide-subtitle">Amsterdam to Kiruna</h2>
+                <p class="slide-text">
+                    Begin your Arctic adventure with SAS Airlines, flying from Amsterdam to Kiruna. SAS offers comfortable flights with connections via Copenhagen or Stockholm to Kiruna Airport, located 200km north of the Arctic Circle. Enjoy complimentary coffee and tea onboard, easy online check-in, and the SAS mobile app. The journey takes you to Sweden's northernmost town, gateway to an unforgettable winter wonderland experience.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Camp Ripan -->
+        <div class="slide">
+            <div class="slide-background" style="background-image: url('camp-ripan.jpg');">
+            </div>
+            <div class="slide-content">
+                <h1 class="slide-title">🏔️ Camp Ripan</h1>
+                <h2 class="slide-subtitle">Your Cozy Cabin Retreat</h2>
+                <p class="slide-text">
+                    Stay in charming private cabins at Camp Ripan, a family-owned resort nestled below the Luossavaara Mountains. Each cabin features Scandinavian design with warm wood furnishings and traditional Sámi colors. The resort offers 90 tastefully decorated cabins with modern amenities, surrounded by pristine nature. With mountain views, proximity to hiking trails, and award-winning facilities, Camp Ripan provides the perfect base for your Arctic adventures while maintaining authentic Nordic character.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 4: Aurora Spa -->
+        <div class="slide">
+            <div class="slide-background" style="background-image: url('spa-ripan.jpg');">
+            </div>
+            <div class="slide-content">
+                <h1 class="slide-title">💆 Aurora Spa & Ritual Stävan</h1>
+                <h2 class="slide-subtitle">Arctic Wellness Experience</h2>
+                <p class="slide-text">
+                    Indulge in the unique Aurora Spa featuring indoor and outdoor pools, saunas, and the traditional Ritual Stävan. This holistic spa experience includes natural homemade treatments: birch leaf scrub, coffee mask, juniper berry foot salts, and body oil from locally-sourced rapeseed. Based on ancient Swedish, Sámi, and Torne Valley Finnish medicinal traditions, you apply treatments at your own pace while moving between warm pools and cold Arctic air. Watch for Northern Lights from the outdoor pool!
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Icehotel -->
+        <div class="slide">
+            <div class="slide-background" style="background-image: url('icehotel.jpeg');">
+            </div>
+            <div class="slide-content">
+                <h1 class="slide-title">❄️ The Magical Icehotel</h1>
+                <h2 class="slide-subtitle">World's First Ice Hotel in Jukkasjärvi</h2>
+                <p class="slide-text">
+                    Visit the iconic Icehotel, the world's first hotel built entirely of ice and snow from the Torne River. Each year since 1989, artists from around the world create unique ice sculptures and Art Suites. Explore both the seasonal Icehotel (December-April) and Icehotel 365, the permanent ice experience with solar-powered refrigeration. Marvel at intricate ice carvings, visit the Icebar with glasses made of ice, and discover why this is listed as one of Sweden's Seven Wonders.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Sami Culture -->
+        <div class="slide">
+            <div class="slide-background" style="background-image: url('saami.jpg');">
+            </div>
+            <div class="slide-content">
+                <h1 class="slide-title">🦌 Sámi Culture & Reindeer</h1>
+                <h2 class="slide-subtitle">Indigenous Heritage Experience</h2>
+                <p class="slide-text">
+                    Immerse yourself in authentic Sámi culture, the indigenous people of Lapland. Visit local reindeer herders, feed these gentle Arctic creatures by hand, and learn traditional skills like lasso-throwing. Experience reindeer sledding through snow-covered forests, enjoy traditional Sámi cuisine around an open fire in a lavvu tent (traditional Sámi dwelling), and hear stories about their deep connection to the land. This cultural encounter offers insight into centuries-old traditions and the modern Sámi way of life.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Hotels in Kiruna -->
+        <div class="slide">
+            <div class="slide-background" style="background-image: url('scandic.jpg');">
+            </div>
+            <div class="slide-content">
+                <h1 class="slide-title">🏨 Accommodation in Kiruna</h1>
+                <h2 class="slide-subtitle">Comfort in the Arctic</h2>
+                <p class="slide-text">
+                    Kiruna offers diverse accommodation options from cozy cabins to modern hotels. Camp Ripan provides charming cabin-style rooms with private entrances and stunning mountain views. Other excellent options include Scandic Kiruna, Best Western Arctic Eden, and Elite Hotel Frost. Many accommodations offer Northern Lights viewing opportunities right from your window. Whether you prefer traditional Scandinavian comfort or contemporary design, Kiruna's hotels provide warm hospitality with easy access to winter activities and the town center.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 8: Husky Sledding -->
+        <div class="slide">
+            <div class="slide-background" style="background-image: url('snowdog.jpg');">
+            </div>
+            <div class="slide-content">
+                <h1 class="slide-title">🐕 Husky Dog Sledding</h1>
+                <h2 class="slide-subtitle">Feel the Wind on Your Cheeks</h2>
+                <p class="slide-text">
+                    Experience the thrill of mushing through pristine Arctic wilderness on a husky dog sled. Meet eager Alaskan Huskies, learn about their care from passionate handlers, and drive your own sled through snow-covered forests and across frozen rivers. Tours typically last 2-5 hours, with opportunities to swap driving duties with your partner. Warm up afterward with traditional Swedish fika (coffee and cake) around a fire. The dogs' enthusiasm and the silent glide through winter wonderland create an unforgettable Arctic memory.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 9: Snowmobile -->
+        <div class="slide">
+            <div class="slide-background" style="background-image: url('snowmobile-tours.jpg');">
+            </div>
+            <div class="slide-content">
+                <h1 class="slide-title">🏍️ Snowmobile Adventure</h1>
+                <h2 class="slide-subtitle">Speed Through the Frozen Wilderness</h2>
+                <p class="slide-text">
+                    Feel the adrenaline rush as you speed through Swedish Lapland's frozen landscape on a powerful snowmobile. Ride across the frozen Torne River, through deep forests, and over snow-covered lakes to remote areas few visitors reach. Tours include thermal gear, helmets, and instruction. Drive solo or share with a partner on 2-3 hour excursions that can cover 100+ kilometers. Keep watch for reindeer tracks and arctic wildlife. Your guide leads to elevated viewpoints with breathtaking mountain vistas and stops for hot drinks in the wilderness.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 10: Northern Lights Snowshoe -->
+        <div class="slide">
+            <div class="slide-background" style="background-image: url('snowshoe.jpg');">
+            </div>
+            <div class="slide-content">
+                <h1 class="slide-title">🌌 Northern Lights Snowshoe Tour</h1>
+                <h2 class="slide-subtitle">Aurora Hunting on Foot</h2>
+                <p class="slide-text">
+                    Embark on an evening snowshoe adventure in search of the magical Aurora Borealis. This gentle-paced tour takes small groups into the Lapland forest, away from light pollution, to witness nature's most spectacular light show. No experience needed—your knowledgeable guide provides snowshoes and shares fascinating aurora legends and science. Warm up with hot lingonberry juice and cookies around a campfire while watching the Northern Lights dance across the Arctic sky. A perfect combination of outdoor adventure and celestial wonder.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 11: Return Flight -->
+        <div class="slide">
+            <div class="slide-background" style="background-image: url('SAS-airlines.jpg');">
+            </div>
+            <div class="slide-content">
+                <h1 class="slide-title">✈️ Return Journey</h1>
+                <h2 class="slide-subtitle">Farewell to the Arctic</h2>
+                <p class="slide-text">
+                    As your Arctic adventure concludes, fly back from Kiruna to Amsterdam with SAS Airlines, carrying unforgettable memories of Northern Lights, husky sledding, Sámi culture, and Arctic wilderness. The return journey from this magical northern town back to Amsterdam takes you from the land of the midnight sun (in summer) or polar nights (in winter) back to civilization, but the spirit of Lapland will stay with you forever. Already planning your next trip back to Swedish Lapland?
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="changeSlide(-1)">❮ Previous</button>
+        <span class="slide-counter"><span id="current">1</span> / <span id="total">11</span></span>
+        <button class="nav-btn" onclick="changeSlide(1)">Next ❯</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total').textContent = totalSlides;
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current').textContent = currentSlide + 1;
+        }
+        
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+    </script>
+</body>
+</html>
